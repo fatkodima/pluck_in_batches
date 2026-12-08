@@ -93,13 +93,14 @@ module PluckInBatches
 
         missing_cursor_columns.times { batch.each(&:pop) }
         batch.flatten!(1) if columns.size == 1
+        batch_length = batch.length # in case the block modifies the array
 
         yield batch
 
-        break if batch.length < batch_limit
+        break if batch_length < batch_limit
 
         if @relation.limit_value
-          remaining -= batch.length
+          remaining -= batch_length
 
           if remaining == 0
             # Saves a useless iteration when the limit is a multiple of the
