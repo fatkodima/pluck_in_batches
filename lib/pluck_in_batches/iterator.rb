@@ -111,7 +111,7 @@ module PluckInBatches
         end
 
         _last_column, last_order = batch_orders.last
-        operators = batch_orders.map do |_column, order| # rubocop:disable Lint/ShadowingOuterLocalVariable
+        operators = batch_orders.map do |_column, order|
           order == :desc ? :lteq : :gteq
         end
         operators[-1] = (last_order == :desc ? :lt : :gt)
@@ -172,7 +172,7 @@ module PluckInBatches
         first_clause_column, first_clause_value, operator = cursor_positions.pop
         where_clause = build_attribute_predicate(first_clause_column, first_clause_value, operator)
 
-        cursor_positions.reverse_each do |column_name, value, operator| # rubocop:disable Lint/ShadowingOuterLocalVariable
+        cursor_positions.reverse_each do |column_name, value, operator|
           where_clause = build_attribute_predicate(column_name, value, operator == :lteq ? :lt : :gt).or(
             build_attribute_predicate(column_name, value, :eq).and(where_clause)
           )

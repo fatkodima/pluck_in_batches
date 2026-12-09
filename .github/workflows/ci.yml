@@ -7,7 +7,7 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: 3.3
@@ -24,14 +24,16 @@ jobs:
             gemfile: activerecord_72.gemfile
           - ruby-version: 3.3
             gemfile: activerecord_80.gemfile
+          - ruby-version: 4.0
+            gemfile: activerecord_81.gemfile
 
           # Test against latest versions just in case.
-          - ruby-version: 3.3
+          - ruby-version: head
             gemfile: activerecord_head.gemfile
     env:
       BUNDLE_GEMFILE: gemfiles/${{ matrix.gemfile }}
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: ${{ matrix.ruby-version }}
