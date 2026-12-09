@@ -1,5 +1,7 @@
 ## master (unreleased)
 
+- Drop support for Ruby < 3.3 and Active Record < 7.2
+
 ## 0.3.0 (2024-11-03)
 
 - Support plucking custom Arel columns

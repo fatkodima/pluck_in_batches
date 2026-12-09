@@ -29,8 +29,8 @@ end
 
 ## Requirements
 
-- Ruby 2.7+
-- ActiveRecord 6+
+- Ruby 3.3+
+- ActiveRecord 7.2+
 
 If you need support for older versions, [open an issue](https://github.com/fatkodima/pluck_in_batches/issues/new).
 

@@ -2,7 +2,7 @@ PATH
   remote: .
   specs:
     pluck_in_batches (0.3.0)
-      activerecord (>= 6.0)
+      activerecord (>= 7.2)
 
 GEM
   remote: https://rubygems.org/
@@ -37,7 +37,8 @@ GEM
     json (2.7.5)
     language_server-protocol (3.17.0.3)
     logger (1.6.1)
-    minitest (5.25.1)
+    mini_portile2 (2.8.9)
+    minitest (5.27.0)
     parallel (1.26.3)
     parser (3.3.5.1)
       ast (~> 2.4.1)
@@ -63,8 +64,8 @@ GEM
       rubocop-ast (>= 1.31.1, < 2.0)
     ruby-progressbar (1.13.0)
     securerandom (0.3.1)
-    sqlite3 (2.2.0-x86_64-darwin)
-    sqlite3 (2.2.0-x86_64-linux-gnu)
+    sqlite3 (2.2.0)
+      mini_portile2 (~> 2.8.0)
     timeout (0.4.1)
     tzinfo (2.0.6)
       concurrent-ruby (~> 1.0)
@@ -77,6 +78,7 @@ PLATFORMS
 
 DEPENDENCIES
   activerecord
+  json (< 3)
   minitest (~> 5.0)
   pluck_in_batches!
   rake (~> 13.0)

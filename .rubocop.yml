@@ -1,7 +1,7 @@
 require: rubocop-minitest
 
 AllCops:
-  TargetRubyVersion: 2.7
+  TargetRubyVersion: 3.3
   NewCops: enable
   SuggestExtensions: false
 
@@ -24,6 +24,12 @@ Style/NumericPredicate:
   Enabled: false
 
 Style/IfUnlessModifier:
+  Enabled: false
+
+Style/ArgumentsForwarding:
+  Enabled: false
+
+Naming/BlockForwarding:
   Enabled: false
 
 Layout/IndentationConsistency:

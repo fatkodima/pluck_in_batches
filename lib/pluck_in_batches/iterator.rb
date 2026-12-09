@@ -132,11 +132,7 @@ module PluckInBatches
       def act_on_ignored_order(error_on_ignore)
         raise_error =
           if error_on_ignore.nil?
-            if ar_version >= 7.0
-              ActiveRecord.error_on_ignored_order
-            else
-              @klass.error_on_ignored_order
-            end
+            ActiveRecord.error_on_ignored_order
           else
             error_on_ignore
           end
@@ -193,10 +189,6 @@ module PluckInBatches
         cursor_columns.zip(Array(order)).map do |column, ord|
           [column, ord || DEFAULT_ORDER]
         end
-      end
-
-      def ar_version
-        ActiveRecord.version.to_s.to_f
       end
   end
 end

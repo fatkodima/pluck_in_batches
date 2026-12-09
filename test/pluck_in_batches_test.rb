@@ -150,7 +150,7 @@ class PluckInBatchesTest < TestCase
   end
 
   def test_pluck_in_batches_should_not_error_if_config_overridden
-    with_error_on_ignored_order(UserWithDefaultScope, true) do
+    ActiveRecord.stub(:error_on_ignored_order, true) do
       assert_nothing_raised do
         UserWithDefaultScope.pluck_in_batches(:id, error_on_ignore: false) {}
       end
@@ -158,7 +158,7 @@ class PluckInBatchesTest < TestCase
   end
 
   def test_pluck_in_batches_should_error_on_config_specified_to_error
-    with_error_on_ignored_order(UserWithDefaultScope, true) do
+    ActiveRecord.stub(:error_on_ignored_order, true) do
       error = assert_raises(ArgumentError) do
         UserWithDefaultScope.pluck_in_batches(:id) {}
       end
@@ -238,8 +238,6 @@ class PluckInBatchesTest < TestCase
 
   module CompositePrimaryKeys
     def test_pluck_in_batches_should_iterate_over_composite_primary_key
-      skip if ar_version < 7.1
-
       ids = Product.order(:shop_id, :id).ids
       Product.pluck_in_batches(:shop_id, :id, batch_size: 1).with_index do |batch, index|
         assert_kind_of Array, batch
@@ -248,8 +246,6 @@ class PluckInBatchesTest < TestCase
     end
 
     def test_pluck_in_batches_over_composite_primary_key_when_one_column_is_missing
-      skip if ar_version < 7.1
-
       ids_and_names = Product.order(:shop_id, :id).pluck(:id, :name)
       Product.pluck_in_batches(:id, :name, batch_size: 1).with_index do |batch, index|
         assert_kind_of Array, batch
@@ -258,24 +254,18 @@ class PluckInBatchesTest < TestCase
     end
 
     def test_pluck_in_batches_over_composite_primary_key_should_start_from_the_start_option
-      skip if ar_version < 7.1
-
       product = Product.second
       batch = Product.pluck_in_batches(:name, batch_size: 1, start: product.id).first
       assert_equal product.name, batch.first
     end
 
     def test_pluck_in_batches_over_composite_primary_key_should_end_at_the_finish_option
-      skip if ar_version < 7.1
-
       product = Product.second_to_last
       batch = Product.pluck_in_batches(:name, batch_size: 1, finish: product.id).reverse_each.first
       assert_equal product.name, batch.first
     end
 
     def test_pluck_in_batches_should_iterate_over_composite_primary_key_using_multiple_column_ordering
-      skip if ar_version < 7.1
-
       ids = Product.order(shop_id: :asc, id: :desc).ids
       index = 0
       Product.pluck_in_batches(:shop_id, :id, batch_size: 1, order: [:asc, :desc]) do |batch|
@@ -287,16 +277,12 @@ class PluckInBatchesTest < TestCase
     end
 
     def test_pluck_in_batches_over_composite_primary_key_using_multiple_column_ordering_should_start_from_the_start_option
-      skip if ar_version < 7.1
-
       product = Product.order(shop_id: :asc, id: :desc).second
       batch = Product.pluck_in_batches(:name, batch_size: 1, start: product.id, order: [:asc, :desc]).first
       assert_equal product.name, batch.first
     end
 
     def test_pluck_in_batches_over_composite_primary_key_using_multiple_column_ordering_should_end_at_the_finish_option
-      skip if ar_version < 7.1
-
       product = Product.order(shop_id: :asc, id: :desc).second_to_last
       batch = Product.pluck_in_batches(:name, batch_size: 1, finish: product.id, order: [:asc, :desc]).to_a.last
       assert_equal product.name, batch.first
@@ -317,26 +303,4 @@ class PluckInBatchesTest < TestCase
       assert_equal ids[index], batch.first
     end
   end
-
-  private
-    def with_error_on_ignored_order(klass, value)
-      if ar_version >= 7.0
-        prev = ActiveRecord.error_on_ignored_order
-        ActiveRecord.error_on_ignored_order = value
-      else
-        prev = klass.error_on_ignored_order
-        klass.error_on_ignored_order = value
-      end
-      yield
-    ensure
-      if ar_version >= 7.0
-        ActiveRecord.error_on_ignored_order = prev
-      else
-        klass.error_on_ignored_order = prev
-      end
-    end
-
-    def ar_version
-      ActiveRecord.version.to_s.to_f
-    end
 end
