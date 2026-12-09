@@ -1,6 +1,7 @@
 ## master (unreleased)
 
 - Drop support for Ruby < 3.3 and Active Record < 7.2
+- Fix iteration when the block modifies batches
 
 ## 0.3.0 (2024-11-03)
 

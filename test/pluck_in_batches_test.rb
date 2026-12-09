@@ -130,6 +130,15 @@ class PluckInBatchesTest < TestCase
     end
   end
 
+  def test_pluck_in_batches_shouldnt_stop_iterating_if_the_block_modifies_the_batch_array
+    assert_queries(User.count + 1) do
+      User.pluck_in_batches(:id, batch_size: 1) do |batch|
+        assert_kind_of Array, batch
+        batch.clear
+      end
+    end
+  end
+
   def test_pluck_in_batches_should_ignore_the_order_default_scope
     # First user with name scope
     first_user = UserWithDefaultScope.first
